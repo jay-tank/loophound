@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loophound"
+version = "0.1.0"
+description = "Statically find N+1 queries — ORM calls made once per loop iteration (Django / SQLAlchemy) — with no app run, database, or test harness. Zero-config CLI with a CI-friendly exit code."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Jay Tank", email = "tankjai24@gmail.com" }]
+requires-python = ">=3.9"
+dependencies = ["rich>=13.0"]
+keywords = ["n+1", "orm", "django", "sqlalchemy", "performance", "static-analysis", "ast", "cli", "linter", "python"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Database",
+    "Topic :: Utilities",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+loophound = "cli:main"
+
+[project.urls]
+Homepage = "https://github.com/jay-tank/loophound"
+Repository = "https://github.com/jay-tank/loophound"
+Issues = "https://github.com/jay-tank/loophound/issues"
+
+[tool.setuptools]
+py-modules = ["cli", "models", "scanner", "render"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
